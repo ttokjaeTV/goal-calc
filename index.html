@@ -5,6 +5,7 @@
 <script src="https://ttokjaetv.github.io/member-lock.js"></script>
 <script src="https://ttokjaetv.github.io/profile-v1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico">
 <title>목표금액 계산기 · 똑재TV</title>
 <meta name="description" content="목표금액까지 매달 얼마씩, 몇 년이 걸릴지, 지금 계획대로면 얼마가 모일지 한 번에 계산합니다. 실제 종목으로 수익률 정하기·물가 반영·수익률 시나리오 비교 포함.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -206,6 +207,10 @@
   .chart-container.sm { height: 300px; }
 
   /* 시나리오 표 */
+  .scroll-hint { display: none; margin: 12px 0 -8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink-mute); }
+  @media (max-width: 536px) { .scroll-hint.sh-536 { display: block; } }
+  @media (max-width: 864px) { .scroll-hint.sh-864 { display: block; } }
+  .scroll-hint:has(+ .tjl-box) { display: none !important; }
   .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 12px; }
   .data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 760px; }
   .data-table th {
@@ -680,6 +685,7 @@
     <h3 class="chart-title" id="scen-title">수익률이 달라지면?</h3>
     <p class="chart-subtitle" id="scen-subtitle">-</p>
     <div class="chart-container sm"><canvas id="scen-chart"></canvas></div>
+    <p class="scroll-hint sh-536" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
     <div class="table-wrap">
       <table class="data-table scen-table">
         <thead id="scen-head"></thead>
@@ -711,6 +717,7 @@
       <button type="button" class="dl-btn" id="dl-xlsx" data-member-click="엑셀 내려받기">엑셀(.xlsx) 내려받기</button>
       <span class="dl-note">엑셀에는 연도별 표와 월별 표가 함께 들어갑니다 (원 단위 숫자 · 세전)</span>
     </div>
+    <p class="scroll-hint sh-864" aria-hidden="true">← 옆으로 밀어 보세요 →</p>
     <div class="table-wrap">
       <table class="data-table">
         <thead>
